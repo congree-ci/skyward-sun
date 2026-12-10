@@ -597,6 +597,8 @@ mount = "Bağla"
 wipe = "Verileri temizle"
 relabel = "SELinux bağlamlarını düzelt"
 filesystems = "Dosya sistemleri"
+browser = "Tarayıcı"
+browser_downloads = "İndirilenler"
 
 [home]
 tap_to_see_why = "Nedenini görmek için dokunun"
@@ -909,6 +911,7 @@ in_about = "Ayarlar > Telefon hakkında"
 in_specs = "Ayarlar > Telefon hakkında > Tüm özellikler"
 
 [search.keys]
+browser = "tarayici web"
 root_modules = "modules magisk kernelsu sukisu apatch root"
 wlan = "kablosuz ag internet"
 dual_boot = "cift onyukleme ikinci sistem"
@@ -1411,6 +1414,27 @@ cant_undo = "Fabrika ayarlarına sıfırlamanın temizlediği veriler geri getir
 title = "İstek işlenemiyor"
 request = "İstek"
 note = "Skyward bu isteği desteklemiyor ve bu telefonda hiçbir şeyi değiştirmedi."
+
+[browser]
+checking = "Tarayıcı çalışma ortamı denetleniyor"
+downloading = "Tarayıcı çalışma ortamı indiriliyor ({done} / {total})"
+unpacking = "Tarayıcı çalışma ortamı açılıyor ({done} / {total})"
+starting = "Tarayıcı başlatılıyor"
+failed = "Tarayıcı başlatılamadı"
+url_hint = "Web adresi girin"
+go = "Git"
+download_started = "{name} indiriliyor"
+download_finished = "{name} kaydedildi"
+download_failed = "İndirme başarısız: {error}"
+download_cancelled = "İptal edildi: {name}"
+downloads_empty = "Henüz indirme yok"
+downloads_empty_hint = "Tarayıcıda indirilen dosyalar burada görünür ve şifre çözüldüğünde /sdcard/Download/Skyward klasörüne kaydedilir."
+downloads_open_folder = "İndirilenler klasörünü aç"
+downloads_decrypt_hint = "Kaydedilen dosyaları görmek için depolamanın şifresini çözün"
+downloads_clear = "Tamamlananları temizle"
+download_cancel = "İndirmeyi iptal et"
+download_done = "Kaydedildi"
+download_state_cancelled = "İptal edildi"
 
 [choose]
 title = "Dosya seçin"

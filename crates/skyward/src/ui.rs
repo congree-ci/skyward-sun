@@ -1,4 +1,5 @@
 use crate::backup;
+use crate::browser;
 use crate::decrypt::{self, Decryptor};
 use crate::filework;
 use crate::haptics::Haptics;
@@ -1290,6 +1291,8 @@ struct Pages<'a> {
     /// the kernel took up again as the snapshots were mapped, or one started
     /// on the update page.
     merger: Option<merge::Merger>,
+    /// The sandboxed browser, up while its page is open.
+    browser: Option<browser::Worker>,
     /// The second system's work, on a phone that can hold one.
     systems_worker: Option<systems::Worker>,
     /// A switch the system asked for, under way; then the phone starts the
@@ -1555,6 +1558,7 @@ impl<'a> Pages<'a> {
             module_installer: None,
             backuper: None,
             merger: None,
+            browser: None,
             systems_worker,
             switch_asked: false,
             switched: false,
@@ -1756,6 +1760,7 @@ impl<'a> Pages<'a> {
         self.modules_told(now)?;
         self.backup_told(now);
         self.merge_told(now)?;
+        self.browser_told(now);
         self.systems_told(now)?;
         self.wlan_told()?;
         self.keep_settings(now)?;
@@ -1963,8 +1968,55 @@ impl<'a> Pages<'a> {
         if let Some(m) = &self.module_installer {
             fds.push(m.fd());
         }
+        if let Some(b) = &self.browser {
+            fds.push(b.fd());
+        }
         fds.push(self.readings.fd());
         wait(&fds, timeout)
+    }
+
+    /// What the browser tells: how far its runtime has come, the page it
+    /// draws, where it went, and what it downloaded.
+    fn browser_told(&mut self, now: u64) {
+        let Some(b) = &self.browser else { return };
+        let mut stop_worker = false;
+        let mut latest_frame = None;
+        for ev in b.events() {
+            match ev {
+                browser::Event::Phase(phase) => self.app.browser_phase(phase),
+                browser::Event::Status { progress, can_back, can_forward, uri, error } => {
+                    if let Some(msg) = &error {
+                        self.app.report(msg, now);
+                    }
+                    self.app.browser_status(progress, can_back, can_forward, uri, error);
+                }
+                browser::Event::Frame(rgba) => {
+                    if let Some(skipped) = latest_frame.replace(rgba) {
+                        b.recycle(skipped);
+                    }
+                }
+                browser::Event::Keyboard(show) => self.app.browser_keyboard(show),
+                browser::Event::DownloadStarted { id, name } => self.app.browser_download_started(id, &name, now),
+                browser::Event::DownloadProgress { id, name, percent, received_kib, total_kib } => {
+                    self.app.browser_download_progress(id, &name, percent, received_kib, total_kib);
+                }
+                browser::Event::DownloadFinished { id, name } => self.app.browser_download_finished(id, &name, now),
+                browser::Event::DownloadFailed { id, error } => self.app.browser_download_failed(id, &error, now),
+                browser::Event::DownloadCancelled { id, name } => self.app.browser_download_cancelled(id, &name, now),
+                browser::Event::Failed(why) => {
+                    self.app.browser_failed(why);
+                    stop_worker = true;
+                }
+            }
+        }
+        if let Some(rgba) = latest_frame
+            && let Some(old) = self.app.browser_frame(rgba)
+        {
+            b.recycle(old);
+        }
+        if stop_worker {
+            self.browser = None;
+        }
     }
 
     /// Whether the phone may sleep. With the display off, it sleeps unless
@@ -1975,6 +2027,7 @@ impl<'a> Pages<'a> {
     fn may_sleep(&self) -> Result<bool> {
         let systems_busy = self.systems_worker.as_ref().is_some_and(systems::Worker::busy);
         let busy = self.installer.is_some()
+            || self.browser.is_some()
             || self.eraser.is_some()
             || self.worker.is_some()
             || self.relabeler.is_some()
@@ -2794,6 +2847,20 @@ impl Pages<'_> {
                 self.installer.as_ref().context("no installer holds an image")?.flash(partition, pick.slots(place, slot));
             }
             Effect::Cancel => self.cancel_install(now)?,
+            Effect::StartBrowser => {
+                self.browser = None;
+                let data_open = self.app.state.data.storage_open();
+                match browser::Worker::start(data_open, self.servers.clone()) {
+                    Ok(w) => self.browser = Some(w),
+                    Err(e) => self.app.browser_failed(format!("{e:#}")),
+                }
+            }
+            Effect::StopBrowser => self.browser = None,
+            Effect::Browser(cmd) => {
+                if let Some(b) = &self.browser {
+                    b.send(cmd);
+                }
+            }
             Effect::ReadMounts => self.app.set_mounts(self.mounts()),
             Effect::ReadSlots => self.app.set_boot_slots(read_slots()),
             Effect::SetSlot(slot) => self.app.slot_switched(set_slot(slot), now),

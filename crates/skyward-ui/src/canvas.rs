@@ -248,6 +248,35 @@ impl Canvas {
         }
     }
 
+    /// Copy an RGBA picture `src_w` × `src_h` over the rectangle at (`x`,
+    /// `y`) `dst_w` × `dst_h` big, each pixel of the rectangle taking the
+    /// one it stands over: the page the browser's runtime draws, laid on the
+    /// screen it fills.
+    pub fn blit_rgba(&mut self, x: i32, y: i32, dst_w: u32, dst_h: u32, src_w: u32, src_h: u32, src: &[u8]) {
+        if dst_w == 0 || dst_h == 0 || src_w == 0 || src_h == 0 {
+            return;
+        }
+        self.covered(x as f32, y as f32, dst_w as f32, dst_h as f32);
+        let (x0, x1) = self.columns(x.max(0), x + dst_w as i32);
+        let (y0, y1) = self.rows(y.max(0), y + dst_h as i32);
+        if x0 >= x1 {
+            return;
+        }
+        let stride = src_w as usize * 4;
+        for row in y0..y1 {
+            let sy = ((row - y) as u32 * src_h / dst_h).min(src_h - 1) as usize;
+            let from = sy * stride;
+            let to = self.at(x0, row);
+            for col in x0..x1 {
+                let sx = ((col - x) as u32 * src_w / dst_w).min(src_w - 1) as usize;
+                let (s, d) = (from + sx * 4, to + (col - x0) as usize * 4);
+                if s + 4 <= src.len() {
+                    self.data[d..d + 4].copy_from_slice(&src[s..s + 4]);
+                }
+            }
+        }
+    }
+
     /// The rows of `y0..y1` this canvas holds.
     #[inline]
     fn rows(&self, y0: i32, y1: i32) -> (i32, i32) {

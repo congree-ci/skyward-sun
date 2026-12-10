@@ -607,6 +607,8 @@ mount = "Монтирование"
 wipe = "Очистка данных"
 relabel = "Исправить контексты SELinux"
 filesystems = "Файловые системы"
+browser = "Браузер"
+browser_downloads = "Загрузки"
 
 [home]
 tap_to_see_why = "Нажмите, чтобы узнать причину"
@@ -921,6 +923,7 @@ in_about = "Настройки > О телефоне"
 in_specs = "Настройки > О телефоне > Все параметры"
 
 [search.keys]
+browser = "brauzer web internet"
 root_modules = "modules magisk kernelsu sukisu apatch root"
 wlan = "vayfay set internet"
 dual_boot = "dvoynaya zagruzka vtoraya sistema"
@@ -1425,6 +1428,27 @@ cant_undo = "Данные, очищенные сбросом настроек, �
 title = "Не удаётся обработать запрос"
 request = "Запрос"
 note = "Skyward не поддерживает этот запрос и ничего не изменил на этом телефоне."
+
+[browser]
+checking = "Проверка среды браузера"
+downloading = "Загрузка среды браузера ({done} / {total})"
+unpacking = "Распаковка среды браузера ({done} / {total})"
+starting = "Запуск браузера"
+failed = "Браузер не запустился"
+url_hint = "Введите адрес"
+go = "Перейти"
+download_started = "Загрузка {name}"
+download_finished = "Сохранено {name}"
+download_failed = "Не удалось скачать: {error}"
+download_cancelled = "Отменено: {name}"
+downloads_empty = "Загрузок пока нет"
+downloads_empty_hint = "Файлы, скачанные в браузере, появятся здесь и сохранятся в /sdcard/Download/Skyward после расшифровки данных."
+downloads_open_folder = "Открыть папку загрузок"
+downloads_decrypt_hint = "Расшифруйте данные, чтобы открыть файлы"
+downloads_clear = "Очистить завершённые"
+download_cancel = "Отменить загрузку"
+download_done = "Сохранено"
+download_state_cancelled = "Отменено"
 
 [choose]
 title = "Выберите файл"

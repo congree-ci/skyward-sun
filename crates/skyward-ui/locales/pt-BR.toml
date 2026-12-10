@@ -602,6 +602,8 @@ mount = "Montar"
 wipe = "Limpar dados"
 relabel = "Corrigir contextos SELinux"
 filesystems = "Sistemas de arquivos"
+browser = "Navegador"
+browser_downloads = "Downloads"
 
 [home]
 tap_to_see_why = "Toque para ver o motivo"
@@ -915,6 +917,7 @@ in_about = "Configurações > Sobre o telefone"
 in_specs = "Configurações > Sobre o telefone > Todas as especificações"
 
 [search.keys]
+browser = "navegador web"
 root_modules = "modules magisk kernelsu sukisu apatch root"
 wlan = "rede internet conexao"
 dual_boot = "segundo sistema trocar"
@@ -1418,6 +1421,27 @@ cant_undo = "Os dados limpos por uma redefinição de fábrica não podem ser re
 title = "Impossível atender à solicitação"
 request = "Solicitação"
 note = "O Skyward não é compatível com esta solicitação e não alterou nada neste telefone."
+
+[browser]
+checking = "Verificando ambiente do navegador"
+downloading = "Baixando ambiente do navegador ({done} / {total})"
+unpacking = "Extraindo ambiente do navegador ({done} / {total})"
+starting = "Iniciando navegador"
+failed = "Falha no navegador"
+url_hint = "Digite o endereço"
+go = "Ir"
+download_started = "Baixando {name}"
+download_finished = "Salvo {name}"
+download_failed = "Falha no download: {error}"
+download_cancelled = "Cancelado: {name}"
+downloads_empty = "Nenhum download"
+downloads_empty_hint = "Arquivos baixados no navegador aparecem aqui e são salvos em /sdcard/Download/Skyward quando os dados estiverem descriptografados."
+downloads_open_folder = "Abrir pasta de downloads"
+downloads_decrypt_hint = "Descriptografe os dados para ver os arquivos"
+downloads_clear = "Limpar concluídos"
+download_cancel = "Cancelar download"
+download_done = "Salvo"
+download_state_cancelled = "Cancelado"
 
 [choose]
 title = "Escolher um arquivo"

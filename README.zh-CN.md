@@ -80,6 +80,7 @@
 | 温控 | 运行 `/vendor/bin/init.kernel.post_boot.sh`，把 CPU 集群交给 WALT，允许空闲 CPU 下电，并设置内存总线。 |
 | 原厂 recovery | 禁用 OPPO 的 `phoenix_recovery`：原厂 recovery 的 `init.rc` 把它作为 critical 服务启动，它会在半小时后重启手机，并丢掉 `misc` 中的启动请求。 |
 | 系统信息 | 从 OPPO 分区根目录读取 build ID（init 也是从这里读的），让「关于本机」显示已安装系统的版本。 |
+| 内置浏览器 | 移植自 skyward-thyme-a11：WPE WebKit 跑在 chroot 沙箱里，首次使用下载约 41 MB 运行时，带地址栏、前进后退和下载列表，网页帧经共享内存送进界面。 |
 | 文件服务器 | 把手机存储以匿名 FTP 交给同一网络里的电脑，端口 2121；「高级工具」页显示 `ftp://<手机IP>:2121`，可以直接传刷机包、取备份。 |
 | 在线更新 | 按 ColorOS 17 的协议询问 OPPO 的中国服务器：问题用 AES-CTR 封起来，密钥再用服务器的 RSA 公钥封一遍，「系统更新」页因此能查到并下载全量包（配置里的 `[update]`，用 `ro.build.version.ota` 作为本机版本号）。已是当前最新时，会用同分支的旧版本号再问一次，拿到当前最新包，供开不了机时覆盖重新安装。 |
 | 备份和清除 | 备份 OPPO 的基带/EFS 分区（`modemst1`、`modemst2`、`fsg`、`fsc`、`persist`），备份 data 时跳过安全世界的目录；清除 OPPO 的日志目录。 |

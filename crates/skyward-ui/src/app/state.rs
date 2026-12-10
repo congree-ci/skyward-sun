@@ -206,6 +206,9 @@ pub struct State {
     /// The WLAN, as the runtime last told it; none on a phone whose WLAN the
     /// recovery does not bring up.
     pub wlan: Option<Wlan>,
+    /// The browser: how far its runtime has come, the page it shows, the
+    /// address typed, and what it downloaded.
+    pub browser: BrowserState,
     /// The network the password page is for, and what is typed there.
     pub joining: Option<Network>,
     /// The network the details page is of, as it was found.
@@ -322,6 +325,7 @@ impl Default for State {
             auto_wifi: true,
             update: Standing::None,
             wlan: None,
+            browser: BrowserState::default(),
             joining: None,
             details: None,
             adding: None,
@@ -413,11 +417,12 @@ impl State {
     }
 
     /// Whether the phone has the page `screen`: the WLAN page where the
-    /// recovery brings the phone's WLAN up, and updating Skyward where the
-    /// phone also keeps its recovery in a partition of each slot.
+    /// recovery brings the phone's WLAN up, the browser it is reached over
+    /// where that is, and updating Skyward where the phone also keeps its
+    /// recovery in a partition of each slot.
     pub fn offers(&self, screen: Screen) -> bool {
         match screen {
-            Screen::Wlan => self.wlan.is_some(),
+            Screen::Wlan | Screen::Browser => self.wlan.is_some(),
             Screen::SkywardUpdate => self.wlan.is_some() && self.recovery_partitions,
             Screen::Systems => self.dual_boot,
             _ => true,

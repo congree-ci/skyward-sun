@@ -602,6 +602,8 @@ mount = "Monta"
 wipe = "Cancella dati"
 relabel = "Correggi contesti SELinux"
 filesystems = "File system"
+browser = "Browser"
+browser_downloads = "Download"
 
 [home]
 tap_to_see_why = "Tocca per vedere il motivo"
@@ -915,6 +917,7 @@ in_about = "Impostazioni > Info sul telefono"
 in_specs = "Impostazioni > Info sul telefono > Tutte le specifiche"
 
 [search.keys]
+browser = "browser web"
 root_modules = "modules magisk kernelsu sukisu apatch root"
 wlan = "rete internet connessione"
 dual_boot = "doppio avvio secondo sistema"
@@ -1418,6 +1421,27 @@ cant_undo = "I dati cancellati da un ripristino di fabbrica non possono essere r
 title = "Impossibile gestire la richiesta"
 request = "Richiesta"
 note = "Skyward non supporta questa richiesta e non ha modificato nulla su questo telefono."
+
+[browser]
+checking = "Verifica ambiente browser"
+downloading = "Download ambiente browser ({done} / {total})"
+unpacking = "Estrazione ambiente browser ({done} / {total})"
+starting = "Avvio del browser"
+failed = "Errore del browser"
+url_hint = "Inserisci indirizzo web"
+go = "Vai"
+download_started = "Download di {name}"
+download_finished = "Salvato {name}"
+download_failed = "Download non riuscito: {error}"
+download_cancelled = "Annullato: {name}"
+downloads_empty = "Nessun download"
+downloads_empty_hint = "I file scaricati nel browser appaiono qui e vengono salvati in /sdcard/Download/Skyward quando i dati sono decifrati."
+downloads_open_folder = "Apri cartella Download"
+downloads_decrypt_hint = "Decifra l'archivio per vedere i file"
+downloads_clear = "Cancella completati"
+download_cancel = "Annulla download"
+download_done = "Salvato"
+download_state_cancelled = "Annullato"
 
 [choose]
 title = "Scegli un file"

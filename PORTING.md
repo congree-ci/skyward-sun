@@ -67,7 +67,26 @@ OPPO 的在线系统更新。上游是 [kirklin/skyward](https://github.com/kirk
 - 「高级工具」页显示连接地址，还没连上 WLAN 时提示先连；
 - 单元测试在宿主机跑真实 socket：登录、列目录、下载、上传、建目录、越界拒绝。
 
-### 5. 其它改动
+### 5. 内置浏览器（移植自 skyward-thyme-a11）
+
+浏览器来自 [niuyezi/skyward-thyme-a11](https://github.com/niuyezi/skyward-thyme-a11) 的 `master` 分支，
+是那边自己写的一层封装：
+
+- `crates/skyward-browser`：包 AERA 的 WPE WebKit 运行时——首次使用下载约 41 MB（xz，解压约 210 MB，
+  sha256 校验，带国内镜像回退），解到 chroot 沙箱里，以独立 uid 启动，C 钩子 `wpe_hook.c` 把页面帧用
+  共享内存送进界面；协议、沙箱、下载逻辑都在这个 crate 里；
+- `skyward-ui/src/app/browser.rs`：浏览器页（地址栏、前进/后退、刷新、停止、触摸转发、下载列表）；
+- `skyward/src/browser.rs`：后台 worker（运行时准备、进程、帧池、下载与崩溃事件）。
+
+移植时只改了这些地方：workspace 成员与依赖、`Screen::Browser`/`BrowserDownloads` 及相关
+Action/Effect、state、nav、act、input、pages、search、main/ui 的 worker 接线、15 种语言的
+`[browser]` 文案；另外补了它用到的 `Canvas::blit_rgba`（把一帧 RGBA 画到画布）和 `TEAL`。
+crate 本身几乎原样，只在 Android 目标下修了一处 clippy 的嵌套 if。
+
+注意：运行时是从第三方仓库（AERA-Plugins/browser）下载并执行的，虽然进了沙箱，仍是信任问题；
+首次用完占用 `/data` 约 210 MB，且要解密 data 之后才能用。
+
+### 6. 其它改动
 
 - `[update]` 等配置结构扩展（`skyward-config`），更新任务按 `kind` 分派（`skyward/src/updates.rs`、`ui.rs`）；
 - 更新页在“已是最新”时多一行提示，15 种语言的语料都补了 `update.reinstall`；

@@ -678,6 +678,8 @@ mount = "Mount"
 wipe = "Wipe data"
 relabel = "Fix SELinux contexts"
 filesystems = "Filesystems"
+browser = "Browser"
+browser_downloads = "Downloads"
 
 [home]
 # Under the word that the second system did not start.
@@ -1028,6 +1030,7 @@ in_specs = "Settings > About phone > All specs"
 # them in Latin ones. The English words answer in every language, so the
 # names every language borrows, such as adb and ota, are given here alone.
 [search.keys]
+browser = "browser web webkit http"
 root_modules = "modules magisk kernelsu sukisu apatch root"
 wlan = "wifi wlan"
 dual_boot = "dualboot multiboot linux"
@@ -1578,6 +1581,27 @@ request = "Request"
 note = "Skyward doesn't support this request, and changed nothing on this phone."
 
 # Choosing a file to install.
+[browser]
+checking = "Checking browser runtime"
+downloading = "Downloading browser runtime ({done} / {total})"
+unpacking = "Unpacking browser runtime ({done} / {total})"
+starting = "Starting browser"
+failed = "Browser failed"
+url_hint = "Enter web address"
+go = "Go"
+download_started = "Downloading {name}"
+download_finished = "Saved {name}"
+download_failed = "Download failed: {error}"
+download_cancelled = "Cancelled {name}"
+downloads_empty = "No downloads yet"
+downloads_empty_hint = "Files downloaded in the browser appear here and are saved in /sdcard/Download/Skyward when data is decrypted."
+downloads_open_folder = "Open Downloads folder"
+downloads_decrypt_hint = "Decrypt storage to view saved files"
+downloads_clear = "Clear completed"
+download_cancel = "Cancel download"
+download_done = "Saved"
+download_state_cancelled = "Cancelled"
+
 [choose]
 title = "Choose a file"
 none = "Nothing here to install"

@@ -607,6 +607,8 @@ mount = "Montowanie"
 wipe = "Czyszczenie danych"
 relabel = "Konteksty SELinux"
 filesystems = "Systemy plików"
+browser = "Przeglądarka"
+browser_downloads = "Pobrane"
 
 [home]
 tap_to_see_why = "Kliknij, aby poznać powód"
@@ -921,6 +923,7 @@ in_about = "Ustawienia > O telefonie"
 in_specs = "Ustawienia > O telefonie > Wszystkie parametry"
 
 [search.keys]
+browser = "przegladarka web"
 root_modules = "modules magisk kernelsu sukisu apatch root"
 wlan = "siec internet bezprzewodowa"
 dual_boot = "dwa systemy drugi przelaczanie"
@@ -1425,6 +1428,27 @@ cant_undo = "Danych wyczyszczonych przy przywracaniu ustawień fabrycznych nie d
 title = "Nieobsługiwane żądanie"
 request = "Żądanie"
 note = "Skyward nie obsługuje tego żądania i niczego na tym telefonie nie zmienił."
+
+[browser]
+checking = "Sprawdzanie środowiska przeglądarki"
+downloading = "Pobieranie środowiska przeglądarki ({done} / {total})"
+unpacking = "Rozpakowywanie środowiska przeglądarki ({done} / {total})"
+starting = "Uruchamianie przeglądarki"
+failed = "Błąd przeglądarki"
+url_hint = "Wpisz adres strony"
+go = "Otwórz"
+download_started = "Pobieranie {name}"
+download_finished = "Zapisano {name}"
+download_failed = "Błąd pobierania: {error}"
+download_cancelled = "Anulowano: {name}"
+downloads_empty = "Brak pobrań"
+downloads_empty_hint = "Pliki pobrane w przeglądarce pojawiają się tutaj i po odszyfrowaniu trafiają do /sdcard/Download/Skyward."
+downloads_open_folder = "Otwórz folder Pobrane"
+downloads_decrypt_hint = "Odszyfruj pamięć, aby zobaczyć pliki"
+downloads_clear = "Wyczyść ukończone"
+download_cancel = "Anuluj pobieranie"
+download_done = "Zapisano"
+download_state_cancelled = "Anulowano"
 
 [choose]
 title = "Wybierz plik"

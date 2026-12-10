@@ -602,6 +602,8 @@ mount = "Montar"
 wipe = "Borrar datos"
 relabel = "Corregir contextos SELinux"
 filesystems = "Sistemas de archivos"
+browser = "Navegador"
+browser_downloads = "Descargas"
 
 [home]
 tap_to_see_why = "Toca para ver el motivo"
@@ -915,6 +917,7 @@ in_about = "Ajustes > Acerca del teléfono"
 in_specs = "Ajustes > Acerca del teléfono > Especificaciones"
 
 [search.keys]
+browser = "navegador web"
 root_modules = "modules magisk kernelsu sukisu apatch root"
 wlan = "red inalambrica internet conexion"
 dual_boot = "arranque dual segundo sistema"
@@ -1418,6 +1421,27 @@ cant_undo = "Los datos que se borran al restablecer de fábrica no se pueden rec
 title = "Solicitud no admitida"
 request = "Solicitud"
 note = "Skyward no admite esta solicitud y no cambió nada en este teléfono."
+
+[browser]
+checking = "Comprobando entorno del navegador"
+downloading = "Descargando entorno del navegador ({done} / {total})"
+unpacking = "Extrayendo entorno del navegador ({done} / {total})"
+starting = "Iniciando navegador"
+failed = "Error del navegador"
+url_hint = "Introduce una dirección"
+go = "Ir"
+download_started = "Descargando {name}"
+download_finished = "Guardado {name}"
+download_failed = "Error al descargar: {error}"
+download_cancelled = "Cancelado: {name}"
+downloads_empty = "Aún no hay descargas"
+downloads_empty_hint = "Los archivos descargados en el navegador aparecen aquí y se guardan en /sdcard/Download/Skyward cuando los datos están descifrados."
+downloads_open_folder = "Abrir carpeta de descargas"
+downloads_decrypt_hint = "Descifra el almacenamiento para ver los archivos"
+downloads_clear = "Limpiar completadas"
+download_cancel = "Cancelar descarga"
+download_done = "Guardado"
+download_state_cancelled = "Cancelado"
 
 [choose]
 title = "Elegir un archivo"

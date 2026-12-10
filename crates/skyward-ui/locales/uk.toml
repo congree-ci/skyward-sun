@@ -607,6 +607,8 @@ mount = "Монтування"
 wipe = "Очищення даних"
 relabel = "Виправлення контекстів SELinux"
 filesystems = "Файлові системи"
+browser = "Браузер"
+browser_downloads = "Завантаження"
 
 [home]
 tap_to_see_why = "Торкніться, щоб побачити причину"
@@ -921,6 +923,7 @@ in_about = "Налаштування > Про телефон"
 in_specs = "Налаштування > Про телефон > Усі характеристики"
 
 [search.keys]
+browser = "brauzer web internet"
 root_modules = "modules magisk kernelsu sukisu apatch root"
 wlan = "merezha vaifai internet bezdrotova"
 dual_boot = "dvi systemy druha podviine zavantazhennia"
@@ -1425,6 +1428,27 @@ cant_undo = "Дані, очищені скиданням налаштувань,
 title = "Не вдається обробити запит"
 request = "Запит"
 note = "Skyward не підтримує цей запит і нічого не змінив на цьому телефоні."
+
+[browser]
+checking = "Перевірка середовища браузера"
+downloading = "Завантаження середовища браузера ({done} / {total})"
+unpacking = "Розпакування середовища браузера ({done} / {total})"
+starting = "Запуск браузера"
+failed = "Помилка запуску браузера"
+url_hint = "Введіть адресу"
+go = "Перейти"
+download_started = "Завантаження {name}"
+download_finished = "Збережено {name}"
+download_failed = "Помилка завантаження: {error}"
+download_cancelled = "Скасовано: {name}"
+downloads_empty = "Завантажень ще немає"
+downloads_empty_hint = "Файли, завантажені в браузері, з'являться тут і зберігаються в /sdcard/Download/Skyward після розшифрування даних."
+downloads_open_folder = "Відкрити теку завантажень"
+downloads_decrypt_hint = "Розшифруйте дані для перегляду файлів"
+downloads_clear = "Очистити завершені"
+download_cancel = "Скасувати завантаження"
+download_done = "Збережено"
+download_state_cancelled = "Скасовано"
 
 [choose]
 title = "Виберіть файл"

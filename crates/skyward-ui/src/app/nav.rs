@@ -93,6 +93,11 @@ impl App {
         let left = self.screen();
         match left {
             Screen::Mount => self.state.mount_failure = None,
+            // Leaving the browser stops it, and what it has under way.
+            Screen::Browser => {
+                self.state.browser.reset_session();
+                fx.push(Effect::StopBrowser);
+            }
             // The partition's page went back without opening it: the page
             // it was to open after it is not waited on any more.
             Screen::Decrypt => self.state.decrypt_after = None,
@@ -327,6 +332,16 @@ impl App {
             Screen::Filesystems => vec![Effect::ReadFilesystems],
             Screen::Modules => vec![Effect::ReadModules],
             Screen::Slot | Screen::Reboot => vec![Effect::ReadSlots],
+            Screen::Browser => {
+                self.state.browser.editing_url = false;
+                self.state.browser.web_keyboard = false;
+                if matches!(self.state.browser.phase, BrowserPhase::Idle | BrowserPhase::Failed(_)) {
+                    self.state.browser.phase = BrowserPhase::Checking;
+                    vec![Effect::StartBrowser]
+                } else {
+                    Vec::new()
+                }
+            }
             Screen::Systems => vec![Effect::ReadSystems],
             Screen::Restore => vec![self.find_backups()],
             Screen::Files => vec![Effect::ReadDir(self.state.files.path.clone())],
