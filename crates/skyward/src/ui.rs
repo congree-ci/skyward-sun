@@ -1368,6 +1368,10 @@ impl<'a> Pages<'a> {
             | Work::SystemStopped => start,
         };
         let mut app = App::new(first, w, h, cfg.display.density as f32 / 160.0);
+        // The phone's storage is offered over FTP from the start; where a
+        // computer reaches it is known once the WLAN has an address.
+        crate::fileserver::start(skyward_crypto::data::SDCARD);
+        app.set_file_server(crate::fileserver::url());
         app.set_screen_corners(cfg.display.corner_radius as f32);
         // The settings kept from the starts before are back before the first
         // frame, and before file transfer starts with its switch and the time
@@ -2396,6 +2400,7 @@ impl Pages<'_> {
             if let Some(w) = told {
                 self.keep_wifi(&w);
                 self.app.set_wlan(w);
+                self.app.set_file_server(crate::fileserver::url());
             }
             if let Some(t) = traffic {
                 self.app.set_traffic(t);

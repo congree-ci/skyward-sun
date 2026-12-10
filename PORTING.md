@@ -57,7 +57,17 @@ OPPO 的在线系统更新。上游是 [kirklin/skyward](https://github.com/kirk
 配置在 `[update]`：`kind = "coloros"`、`server`（中国服务器）、`rui = 7`（ColorOS 17）、`region = 1`。
 本机版本号取 `ro.build.version.ota`，展示用 `ro.build.version.display.id`。
 
-### 4. 其它改动
+### 4. FTP 文件服务器 `crates/skyward-net/src/ftp.rs`
+
+把手机存储通过 FTP 交给同一网络里的电脑，用来传刷机包、取备份：
+
+- 匿名登录，读写都在根目录（`/sdcard`）之内，`..` 越界会被拒；
+- 覆盖客户端要用的那部分协议：`LIST/NLST`、`RETR`、`STOR/APPE`、`DELE`、`MKD/RMD`、`RNFR+RNTO`、`SIZE`、`MDTM`、`REST`、`PASV/EPSV`，传输是流式的，不整文件读进内存；
+- recovery 启动即监听 2121（被占用时往上找空端口），PC 用 `ftp://<手机IP>:2121` 连接；
+- 「高级工具」页显示连接地址，还没连上 WLAN 时提示先连；
+- 单元测试在宿主机跑真实 socket：登录、列目录、下载、上传、建目录、越界拒绝。
+
+### 5. 其它改动
 
 - `[update]` 等配置结构扩展（`skyward-config`），更新任务按 `kind` 分派（`skyward/src/updates.rs`、`ui.rs`）；
 - 更新页在“已是最新”时多一行提示，15 种语言的语料都补了 `update.reinstall`；

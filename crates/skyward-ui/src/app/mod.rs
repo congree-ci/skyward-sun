@@ -1278,6 +1278,15 @@ pub struct App {
 }
 
 impl App {
+    /// Where the file server is reached, or that it is not reachable yet.
+    pub fn set_file_server(&mut self, url: Option<String>) {
+        if self.state.file_server == url {
+            return;
+        }
+        self.state.file_server = url;
+        self.refresh();
+    }
+
     pub fn new(start: Screen, w: u32, h: u32, px_per_dp: f32) -> Self {
         App {
             state: State::default(),

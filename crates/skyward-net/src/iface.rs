@@ -62,6 +62,15 @@ fn sockaddr(address: Ipv4Addr) -> libc::sockaddr {
     unsafe { std::mem::transmute::<libc::sockaddr_in, libc::sockaddr>(inet) }
 }
 
+/// The interface's IPv4 address, as its own settings hold it.
+pub fn address(interface: &str) -> Result<Ipv4Addr> {
+    let fd = socket()?;
+    let mut r = request(interface)?;
+    ioctl(&fd, libc::SIOCGIFADDR as libc::c_int, (&mut r as *mut libc::ifreq).cast(), &format!("read the address of {interface}"))?;
+    let inet: libc::sockaddr_in = unsafe { std::mem::transmute_copy(&r.ifr_ifru.ifru_addr) };
+    Ok(Ipv4Addr::from(inet.sin_addr.s_addr.to_ne_bytes()))
+}
+
 /// The interface's hardware address.
 pub fn hardware_address(interface: &str) -> Result<[u8; 6]> {
     let fd = socket()?;

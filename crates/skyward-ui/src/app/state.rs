@@ -219,6 +219,9 @@ pub struct State {
     /// The phone maker's update server is known, and the update page asks
     /// it.
     pub update_server: bool,
+    /// Where a computer reaches the phone's storage over FTP, once a
+    /// network is joined: shown on the advanced page.
+    pub file_server: Option<String>,
     pub check: Check,
     pub have: Have,
     /// Downloading the newest system's full package, or how that last
@@ -325,6 +328,7 @@ impl Default for State {
             password: String::new(),
             show_password: false,
             update_server: false,
+            file_server: None,
             check: Check::Idle,
             have: Have::Nothing,
             download: None,
