@@ -36,8 +36,3 @@ pub fn url() -> Option<String> {
     let address = skyward_net::iface::address(INTERFACE).ok()?;
     Some(format!("ftp://{address}:{}", server.port()))
 }
-
-/// How many computers are connected now.
-pub fn sessions() -> usize {
-    SERVER.get().map(Server::sessions).unwrap_or(0)
-}
